@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydrangea Button Gallery - Premium Design System</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        hydrangea: {
+                            50: '#fdf2f8',
+                            100: '#fce7f3',
+                            200: '#fbcfe8',
+                            300: '#f9a8d4',
+                            400: '#f472b6',
+                            500: '#ec4899',
+                            600: '#db2777',
+                            700: '#be185d',
+                            800: '#9d174d',
+                            900: '#831843',
+                            950: '#500724'
+                        }
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.3s ease-out',
+                        'bounce-subtle': 'bounceSubtle 0.4s ease-in-out'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes bounceSubtle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        .code-snippet {
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+        }
+        .button-preview {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .theme-transition * {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen transition-colors duration-300 theme-transition">
+    <div id="app">
+        <!-- Header -->
+        <header class="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-50 backdrop-blur-sm bg-opacity-90 dark:bg-opacity-90">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-8 h-8 bg-gradient-to-br from-hydrangea-400 to-hydrangea-600 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm0 4a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1V8zm8 0a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1h-4a1 1 0 01-1-1V8z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold text-gray-900 dark:text-white">Hydrangea Design System</h1>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Premium Button Gallery</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Theme Toggle -->
+                    <button @click="toggleTheme" class="relative inline-flex h-10 w-16 items-center justify-center rounded-full bg-gray-200 dark:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-hydrangea-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900">
+                        <span class="sr-only">Toggle theme</span>
+                        <div class="absolute left-1 top-1 h-8 w-8 rounded-full bg-white dark:bg-gray-900 shadow-md transform transition-transform duration-200 ease-in-out" :class="{ 'translate-x-6': isDark }"></div>
+                        <svg v-if="!isDark" class="absolute left-2 h-5 w-5 text-yellow-500 z-10" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                        </svg>
+                        <svg v-else class="absolute right-2 h-5 w-5 text-blue-400 z-10" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Introduction -->
+            <div class="text-center mb-12 animate-fade-in">
+                <h2 class="text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                    Beautiful Button Components
+                </h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                    Discover our comprehensive collection of button styles, crafted with the elegant hydrangea color palette. 
+                    Each component includes multiple states and complete code snippets for seamless integration.
+                </p>
+            </div>
+
+            <!-- Button Gallery Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <!-- Primary Buttons -->
+                <div v-for="buttonType in buttonTypes" :key="buttonType.name" class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-8 animate-fade-in">
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-2">{{ buttonType.name }}</h3>
+                        <p class="text-gray-600 dark:text-gray-300">{{ buttonType.description }}</p>
+                    </div>
+
+                    <!-- Button States Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+                        <div v-for="state in buttonType.states" :key="state.name" class="text-center">
+                            <div class="mb-3">
+                                <button 
+                                    :class="[buttonType.baseClasses, state.classes, 'button-preview transform hover:scale-105']"
+                                    :disabled="state.name === 'Disabled'"
+                                    @mouseenter="state.name === 'Hover' ? $event.target.classList.add('button-hover-demo') : null"
+                                    @mouseleave="state.name === 'Hover' ? $event.target.classList.remove('button-hover-demo') : null"
+                                >
+                                    {{ buttonType.name }}
+                                </button>
+                            </div>
+                            <span class="text-sm text-gray-500 dark:text-gray-400 font-medium">{{ state.name }}</span>
+                        </div>
+                    </div>
+
+                    <!-- Code Snippet -->
+                    <div class="border border-gray-200 dark:border-gray-600 rounded-lg">
+                        <div class="flex items-center justify-between px-4 py-2 bg-gray-50 dark:bg-gray-700 border-b border-gray-200 dark:border-gray-600 rounded-t-lg">
+                            <span class="text-sm font-medium text-gray-700 dark:text-gray-300">HTML</span>
+                            <button 
+                                @click="copyToClipboard(buttonType.code)"
+                                class="flex items-center space-x-2 px-3 py-1 text-sm text-hydrangea-600 hover:text-hydrangea-700 dark:text-hydrangea-400 dark:hover:text-hydrangea-300 transition-colors"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre class="p-4 text-sm code-snippet text-gray-800 dark:text-gray-200 bg-white dark:bg-gray-800 rounded-b-lg overflow-x-auto"><code>{{ buttonType.code }}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Usage Guidelines -->
+            <div class="bg-gradient-to-br from-hydrangea-50 to-pink-50 dark:from-gray-800 dark:to-gray-900 rounded-2xl p-8 mb-12 border border-hydrangea-200 dark:border-gray-700">
+                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Usage Guidelines</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-3">Button Hierarchy</h4>
+                        <ul class="space-y-2 text-gray-700 dark:text-gray-300">
+                            <li class="flex items-start space-x-2">
+                                <span class="text-hydrangea-500 mt-1">•</span>
+                                <span><strong>Primary:</strong> Main call-to-action buttons</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <span class="text-hydrangea-500 mt-1">•</span>
+                                <span><strong>Secondary:</strong> Supporting actions</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <span class="text-hydrangea-500 mt-1">•</span>
+                                <span><strong>Ghost:</strong> Subtle tertiary actions</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <span class="text-hydrangea-500 mt-1">•</span>
+                                <span><strong>Danger:</strong> Destructive actions</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-3">Best Practices</h4>
+                        <ul class="space-y-2 text-gray-700 dark:text-gray-300">
+                            <li class="flex items-start space-x-2">
+                                <span class="text-hydrangea-500 mt-1">•</span>
+                                <span>Use consistent spacing (px-6 py-3)</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <span class="text-hydrangea-500 mt-1">•</span>
+                                <span>Maintain proper contrast ratios</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <span class="text-hydrangea-500 mt-1">•</span>
+                                <span>Include focus states for accessibility</span>
+                            </li>
+                            <li class="flex items-start space-x-2">
+                                <span class="text-hydrangea-500 mt-1">•</span>
+                                <span>Test in both light and dark themes</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Color Palette -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-8">
+                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Hydrangea Color Palette</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-4">
+                    <div v-for="(color, shade) in colorPalette" :key="shade" class="text-center">
+                        <div :class="`w-16 h-16 rounded-lg shadow-md mb-2 ${color.bg}`"></div>
+                        <div class="text-sm">
+                            <div class="font-medium text-gray-900 dark:text-white">{{ shade }}</div>
+                            <div class="text-xs text-gray-500 dark:text-gray-400">{{ color.hex }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 mt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="text-center">
+                    <p class="text-gray-600 dark:text-gray-400">
+                        Built with Vue.js & Tailwind CSS • Designed with ❤️ using the Hydrangea palette
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Toast Notification -->
+        <div v-if="showToast" class="fixed bottom-4 right-4 bg-hydrangea-600 text-white px-6 py-3 rounded-lg shadow-lg animate-slide-up z-50">
+            <div class="flex items-center space-x-2">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+                <span>Code copied to clipboard!</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    isDark: false,
+                    showToast: false,
+                    buttonTypes: [
+                        {
+                            name: 'Primary',
+                            description: 'Primary action buttons with strong visual emphasis',
+                            baseClasses: 'px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-hydrangea-500 dark:focus:ring-offset-gray-800',
+                            states: [
+                                { 
+                                    name: 'Default', 
+                                    classes: 'bg-hydrangea-600 text-white hover:bg-hydrangea-700 active:bg-hydrangea-800' 
+                                },
+                                { 
+                                    name: 'Hover', 
+                                    classes: 'bg-hydrangea-700 text-white shadow-lg' 
+                                },
+                                { 
+                                    name: 'Active', 
+                                    classes: 'bg-hydrangea-800 text-white shadow-inner' 
+                                },
+                                { 
+                                    name: 'Disabled', 
+                                    classes: 'bg-gray-300 dark:bg-gray-600 text-gray-500 dark:text-gray-400 cursor-not-allowed' 
+                                }
+                            ],
+                            code: `<button class="px-6 py-3 bg-hydrangea-600 text-white rounded-lg font-semibold text-sm hover:bg-hydrangea-700 active:bg-hydrangea-800 focus:outline-none focus:ring-2 focus:ring-hydrangea-500 transition-all duration-200">
+  Primary Button
+</button>`
+                        },
+                        {
+                            name: 'Secondary',
+                            description: 'Supporting buttons with subtle styling',
+                            baseClasses: 'px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-hydrangea-500 dark:focus:ring-offset-gray-800',
+                            states: [
+                                { 
+                                    name: 'Default', 
+                                    classes: 'bg-white dark:bg-gray-700 text-hydrangea-600 dark:text-hydrangea-400 border-2 border-hydrangea-600 dark:border-hydrangea-400 hover:bg-hydrangea-50 dark:hover:bg-gray-600' 
+                                },
+                                { 
+                                    name: 'Hover', 
+                                    classes: 'bg-hydrangea-50 dark:bg-gray-600 text-hydrangea-700 dark:text-hydrangea-300 border-2 border-hydrangea-700 dark:border-hydrangea-300' 
+                                },
+                                { 
+                                    name: 'Active', 
+                                    classes: 'bg-hydrangea-100 dark:bg-gray-500 text-hydrangea-800 dark:text-hydrangea-200 border-2 border-hydrangea-800 dark:border-hydrangea-200' 
+                                },
+                                { 
+                                    name: 'Disabled', 
+                                    classes: 'bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 border-2 border-gray-300 dark:border-gray-600 cursor-not-allowed' 
+                                }
+                            ],
+                            code: `<button class="px-6 py-3 bg-white dark:bg-gray-700 text-hydrangea-600 dark:text-hydrangea-400 border-2 border-hydrangea-600 dark:border-hydrangea-400 rounded-lg font-semibold text-sm hover:bg-hydrangea-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-hydrangea-500 transition-all duration-200">
+  Secondary Button
+</button>`
+                        },
+                        {
+                            name: 'Ghost',
+                            description: 'Minimal buttons for subtle actions',
+                            baseClasses: 'px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-hydrangea-500 dark:focus:ring-offset-gray-800',
+                            states: [
+                                { 
+                                    name: 'Default', 
+                                    classes: 'text-hydrangea-600 dark:text-hydrangea-400 hover:bg-hydrangea-50 dark:hover:bg-gray-700' 
+                                },
+                                { 
+                                    name: 'Hover', 
+                                    classes: 'text-hydrangea-700 dark:text-hydrangea-300 bg-hydrangea-50 dark:bg-gray-700' 
+                                },
+                                { 
+                                    name: 'Active', 
+                                    classes: 'text-hydrangea-800 dark:text-hydrangea-200 bg-hydrangea-100 dark:bg-gray-600' 
+                                },
+                                { 
+                                    name: 'Disabled', 
+                                    classes: 'text-gray-400 dark:text-gray-500 cursor-not-allowed' 
+                                }
+                            ],
+                            code: `<button class="px-6 py-3 text-hydrangea-600 dark:text-hydrangea-400 rounded-lg font-semibold text-sm hover:bg-hydrangea-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-hydrangea-500 transition-all duration-200">
+  Ghost Button
+</button>`
+                        },
+                        {
+                            name: 'Danger',
+                            description: 'Warning buttons for destructive actions',
+                            baseClasses: 'px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 dark:focus:ring-offset-gray-800',
+                            states: [
+                                { 
+                                    name: 'Default', 
+                                    classes: 'bg-red-600 text-white hover:bg-red-700 active:bg-red-800' 
+                                },
+                                { 
+                                    name: 'Hover', 
+                                    classes: 'bg-red-700 text-white shadow-lg' 
+                                },
+                                { 
+                                    name: 'Active', 
+                                    classes: 'bg-red-800 text-white shadow-inner' 
+                                },
+                                { 
+                                    name: 'Disabled', 
+                                    classes: 'bg-gray-300 dark:bg-gray-600 text-gray-500 dark:text-gray-400 cursor-not-allowed' 
+                                }
+                            ],
+                            code: `<button class="px-6 py-3 bg-red-600 text-white rounded-lg font-semibold text-sm hover:bg-red-700 active:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-500 transition-all duration-200">
+  Danger Button
+</button>`
+                        }
+                    ],
+                    colorPalette: {
+                        50: { bg: 'bg-hydrangea-50', hex: '#fdf2f8' },
+                        100: { bg: 'bg-hydrangea-100', hex: '#fce7f3' },
+                        200: { bg: 'bg-hydrangea-200', hex: '#fbcfe8' },
+                        300: { bg: 'bg-hydrangea-300', hex: '#f9a8d4' },
+                        400: { bg: 'bg-hydrangea-400', hex: '#f472b6' },
+                        500: { bg: 'bg-hydrangea-500', hex: '#ec4899' },
+                        600: { bg: 'bg-hydrangea-600', hex: '#db2777' },
+                        700: { bg: 'bg-hydrangea-700', hex: '#be185d' },
+                        800: { bg: 'bg-hydrangea-800', hex: '#9d174d' },
+                        900: { bg: 'bg-hydrangea-900', hex: '#831843' }
+                    }
+                }
+            },
+            mounted() {
+                // Initialize theme from localStorage
+                const savedTheme = localStorage.getItem('theme');
+                if (savedTheme) {
+                    this.isDark = savedTheme === 'dark';
+                } else {
+                    this.isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                }
+                this.applyTheme();
+            },
+            methods: {
+                toggleTheme() {
+                    this.isDark = !this.isDark;
+                    this.applyTheme();
+                    localStorage.setItem('theme', this.isDark ? 'dark' : 'light');
+                },
+                applyTheme() {
+                    if (this.isDark) {
+                        document.documentElement.classList.add('dark');
+                        document.body.classList.add('bg-gray-900');
+                        document.body.classList.remove('bg-gray-50');
+                    } else {
+                        document.documentElement.classList.remove('dark');
+                        document.body.classList.add('bg-gray-50');
+                        document.body.classList.remove('bg-gray-900');
+                    }
+                },
+                async copyToClipboard(text) {
+                    try {
+                        await navigator.clipboard.writeText(text);
+                        this.showToast = true;
+                        setTimeout(() => {
+                            this.showToast = false;
+                        }, 3000);
+                    } catch (err) {
+                        // Fallback for older browsers
+                        const textArea = document.createElement('textarea');
+                        textArea.value = text;
+                        document.body.appendChild(textArea);
+                        textArea.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(textArea);
+                        this.showToast = true;
+                        setTimeout(() => {
+                            this.showToast = false;
+                        }, 3000);
+                    }
+                }
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
